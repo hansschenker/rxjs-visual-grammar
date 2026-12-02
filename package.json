@@ -1,0 +1,23 @@
+{
+  "name": "rxjs-visual-grammar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A foundational visual grammar for reactive dataflows",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "node scripts/check-content.mjs && vitepress build docs && node scripts/check-build.mjs",
+    "preview": "vitepress preview docs",
+    "docs:dev": "npm run dev",
+    "docs:build": "npm run build",
+    "docs:preview": "npm run preview",
+    "test": "node scripts/check-content.mjs"
+  },
+  "dependencies": {
+    "vite": "5.4.21",
+    "vitepress": "1.6.4"
+  }
+}
