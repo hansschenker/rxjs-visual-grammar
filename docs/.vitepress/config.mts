@@ -14,7 +14,7 @@ export default defineConfig({
       { text: 'Portfolio', link: 'https://netxpert.ch/' },
     ],
     sidebar: [
-      { text: 'Visual Grammar', items: [{"text":"Visual Vocabulary","link":"/grammar/vocabulary"},{"text":"Visual Syntax","link":"/grammar/syntax"},{"text":"Visual Semantics","link":"/grammar/semantics"},{"text":"Visual Expressions","link":"/grammar/expressions"},{"text":"Grammar and Algebra","link":"/grammar/algebra"}] },
+      { text: 'Visual Grammar', items: [{"text":"Visual Vocabulary","link":"/grammar/vocabulary"},{"text":"Static and Dynamic Combinators","link":"/grammar/combinators"},{"text":"Visual Syntax","link":"/grammar/syntax"},{"text":"Visual Semantics","link":"/grammar/semantics"},{"text":"Visual Expressions","link":"/grammar/expressions"},{"text":"Grammar and Algebra","link":"/grammar/algebra"}] },
       { text: 'Reference', items: [
         { text: 'Specification', link: '/specification' },
         { text: 'Contributors', link: '/contributors' },

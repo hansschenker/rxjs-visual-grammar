@@ -22,4 +22,10 @@ We have two complementary representations of the same machinery:
 
 The visual grammar establishes the structural and communication foundation. Scheduling, time, higher-order concurrency and additional lifecycle policies are natural extensions; the current symbols are not yet a complete formal semantics of RxJS.
 
+## Higher-order combination
+
+A Static Combinator combines supplied Observable descriptions. A Dynamic Combinator introduces a projection `T → R*` and a flattening policy, transforming an outer `T*` into `R*`. This is a conceptual map-and-flatten decomposition, with the actual operator controlling when projection and subscription take place.
+
+See [Static and Dynamic Combinators](./combinators.md).
+
 [Return to the introduction](../index.md)

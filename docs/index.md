@@ -17,6 +17,9 @@ features:
   - title: Visual Vocabulary
     details: Five elementary signal-flow structures.
     link: /grammar/vocabulary
+  - title: Static and Dynamic Combinators
+    details: Fixed versus flexible dataflow, including higher-order combination policies.
+    link: /grammar/combinators
   - title: Visual Syntax
     details: Compose valid dataflow descriptions.
     link: /grammar/syntax

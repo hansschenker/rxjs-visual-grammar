@@ -22,4 +22,10 @@ aside: false
 
 The arrows show the communication protocol and subscription ownership, not a guarantee that every signal is forwarded unchanged. Explicit unsubscription initiates teardown; it does not emit a downstream completion signal. Sharing introduces an ownership boundary.
 
+## Dynamic inner connections
+
+The same five protocol actions apply to each inner subscription. The Dynamic Combinator determines when connections are opened or closed. Inner completion is not necessarily result completion; the policy coordinates outer and inner lifetimes.
+
+See [Static and Dynamic Combinators](./combinators.md).
+
 [Return to the introduction](../index.md)

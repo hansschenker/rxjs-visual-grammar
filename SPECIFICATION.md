@@ -27,6 +27,39 @@ N denotes multiple connections in the depicted topology. These elementary shapes
 
 These are informal well-formedness rules, not a complete graph type system.
 
+## Static and Dynamic Combinators
+
+A Combinator brings multiple dataflows into one downstream dataflow. We distinguish two forms according to **when the input Observable descriptions are determined**.
+
+| Characteristic | Static Combinator | Dynamic Combinator |
+| --- | --- | --- |
+| Dataflow | **Fixed dataflow** | **Flexible dataflow** |
+| Input descriptions | Predetermined by the composition | Determined by outer emissions during execution |
+| Structure | N:1 declared input ports | 1:1 external ports, with dynamic inner connections |
+| Main responsibility | Coordinate supplied flows | Introduce and coordinate inner flows |
+| Examples | `merge`, `concat`, `zip`, `combineLatest` | `mergeMap`, `concatMap`, `switchMap`, `exhaustMap` |
+
+Fixed dataflow does not mean fixed values, fixed time, or that every input is subscribed simultaneously. It means the input descriptions are supplied directly rather than selected from outer emissions. A flexible dataflow can select an existing Observable description or construct a new one, and its active inner connections can change as it executes.
+
+The Combinator remains one of the five elementary structural roles. Static Combinator is its basic N:1 form; Dynamic Combinator is its higher-order specialization. It is not a sixth elementary static topology.
+
+A projection `f: T → R*` supplies inner Observable descriptions when admitted outer work is evaluated. Here `T*` and `R*` denote Observable streams; the whole Dynamic Combinator has shape `T* → R*` for a supplied projection.
+
+The continuation/flattening policy determines which outer values are admitted or queued, when the projection is evaluated, when an inner is subscribed, and when an active inner is cancelled.
+
+| Operator | Policy |
+| --- | --- |
+| `mergeMap` | Allow overlap, up to the configured concurrency limit; queue when at capacity |
+| `concatMap` | Queue outer work and process one inner at a time |
+| `switchMap` | Cancel the previous active inner subscription and switch to the latest |
+| `exhaustMap` | Ignore new outer values while an inner is active |
+
+The projection is not necessarily evaluated for every outer value: queued work can be deferred and ignored outer values do not invoke the projection. The `mergeAll`, `concatAll`, `switchAll`, and `exhaustAll` operators realize the corresponding flattening policies on an already higher-order stream.
+
+An active inner connection uses the same local protocol as every other connection: `s/us` towards its producer and `n/e/c` towards its consumer. Inner completion is not necessarily downstream completion. For these four flattening policies, successful downstream completion requires outer completion and the exhaustion of relevant active/queued inner work. An error terminates the result and tears down owned subscriptions; explicit cancellation also tears down the owned outer and inner subscriptions, without emitting completion. Underlying external work must support teardown to be physically cancelled.
+
+**Graphic convention:** show a fixed set of input ports for a Static Combinator. For a Dynamic Combinator, show the outer stream, projection and policy boundary, and a runtime-varying set of inner connections. A diagram showing multiple simultaneous inners is an illustrative snapshot of the merge policy, not a claim that every policy permits overlap.
+
 ## Communication protocol
 
 | Label | Direction | Meaning |
@@ -51,7 +84,7 @@ Use Source–Pipeline–Sink layout, thin connectors, regular-weight labels and 
 
 ## Future extensions
 
-Explicit time axes, schedulers, operator state, notifier ports, higher-order and inner subscriptions, flattening policies, termination and formal validation remain future work. The present grammar is a structural and protocol foundation, not a complete behavioral semantics.
+Explicit time axes, schedulers, operator state, notifier ports, detailed higher-order execution traces, termination proofs and formal validation remain future work. The present grammar is a structural and protocol foundation, not a complete behavioral semantics.
 
 Canonical worked expressions: [RxJS Blueprints](https://github.com/hansschenker/rxjs-blueprints).
 

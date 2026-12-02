@@ -15,4 +15,10 @@ Each blueprint is a visual expression constructed using the same grammar.
 | [Private Cancellation](https://github.com/hansschenker/rxjs-blueprints/blob/main/blueprints/04-private-stop-execution.svg) | Teardown of an owned execution |
 | [Shared Cancellation](https://github.com/hansschenker/rxjs-blueprints/blob/main/blueprints/05-shared-stop-execution.svg) | Connection ownership at a sharing boundary |
 
+## Dynamic dataflow expression
+
+![Static and Dynamic Combinators](/diagrams/static-dynamic-combinators.svg)
+
+The comparison is an additional grammar diagram illustrating fixed versus flexible dataflow. The six canonical lifecycle Blueprints remain in their original repository. See [Combinator family](./combinators.md).
+
 [Return to the introduction](../index.md)

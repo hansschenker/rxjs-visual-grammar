@@ -12,4 +12,10 @@ The enclosing box expresses operator composition through `pipe(...)`; it is not 
 
 This structural expression describes the intended flow. Subscription establishes the runtime connections.
 
+## Fixed and flexible dataflow
+
+A Static Combinator declares its input descriptions in the composition. A Dynamic Combinator declares an outer input, a projection and a policy; its inner connections arise during execution. Both preserve type-compatible ports and the same communication protocol.
+
+See [Static and Dynamic Combinators](./combinators.md).
+
 [Return to the introduction](../index.md)
